@@ -46,12 +46,12 @@ export default function DataView() {
       <header className="vh"><h1>{t('dataTitle')}</h1><p>{t('dataSub')}</p></header>
       <section className="card">
         <dl className="kv">
-          <dt>{t('dataFile')}</dt><dd className="mono">{meta.path}</dd>
+        <dt>{t('dataFile')}</dt><dd className="mono">{t('deviceStorage')}</dd>
           <dt>{t('lastSaved')}</dt><dd>{saved}</dd>
         </dl>
         <p className="hint" style={{ margin: '0 0 12px' }}>{t('dataHelp')}</p>
         <div className="btns">
-          <a className="btn" href={api.downloadUrl} download>{t('downloadJson')}</a>
+          <button className="btn" onClick={api.downloadData}>{t('downloadJson')}</button>
           <label className="btn ghost file">{t('loadJson')}<input type="file" accept=".json,application/json" onChange={loadFile} /></label>
           <button className="btn ghost" onClick={reset}>{t('reset')}</button>
         </div>
@@ -59,3 +59,4 @@ export default function DataView() {
     </>
   );
 }
+
