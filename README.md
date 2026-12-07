@@ -18,6 +18,10 @@ Hackathon MVP. No login, no KPM integration. All data stays in one JSON file on 
 | Storage | One local JSON file (default `~/CikguKit/cikgukit-data.json`) |
  
 The app runs locally: the Python back end reads and writes the JSON file and builds the PDFs; the browser only talks to `localhost`. Nothing is sent to an outside server (PRD DATA-3).
+
+## Public Vercel deployment
+
+The hosted front end keeps each teacher's data in that browser's local storage on that device. Student data is not sent to a CikguKit server. Use **Download a backup** and **Load JSON backup** to move data between devices. Clearing browser site data will also remove the saved CikguKit data, so keep a backup. PDF exports open the browser's print dialog; choose **Save as PDF**.
  
 ## Run it (development)
  
@@ -79,3 +83,4 @@ cd app && npm test
 | Saving the JSON file | Runs locally; Python writes the file; download/upload also offered | `src/app/storage.py` |
 | Attendance report format | Totals table + daily ✓/✗ grid | `attendance.html` |
 | RPH template | Follows the practicum sample's sections | `rph.html` |
+
