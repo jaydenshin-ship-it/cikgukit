@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ L.rphDoc }}</h1>
+<p class="sub">{{ school.name }}</p>
+
+<table>
+  <tr><th class="k">{{ L.year }}</th><td>{{ p.year }}</td><th class="k">{{ L.subject }} / {{ L.topic }}</th><td>{{ p.subject }} — {{ p.topic }}</td></tr>
+  <tr><th class="k">{{ L.date }} / {{ L.time }}</th><td>{{ p.date }} · {{ p.time }}</td><th class="k">{{ L.skills }}</th><td>{{ p.skills }}</td></tr>
+  <tr><th class="k">{{ L.duration }}</th><td>{{ p.duration }}</td><th class="k">{{ L.pupils }}</th><td>{{ pupils }}</td></tr>
+</table>
+
+<table>
+  <tr><th class="k">{{ L.sk }}</th><td>{{ p.sk | nl2br }}</td></tr>
+  <tr><th class="k">{{ L.sp }}</th><td>{{ p.sp | nl2br }}</td></tr>
+  <tr><th class="k">{{ L.obj }}</th><td>{{ p.obj | nl2br }}</td></tr>
+  <tr><th class="k">{{ L.out }}</th><td>{{ p.out | nl2br }}</td></tr>
+  <tr><th class="k">{{ L.prior }}</th><td>{{ p.prior | nl2br }}</td></tr>
+</table>
+
+<table repeat="1">
+  <tr>
+    <th style="width:18%">{{ L.stage }}</th><th style="width:24%">{{ L.teacherAct }}</th><th style="width:24%">{{ L.pupilAct }}</th>
+    <th style="width:18%">{{ L.mat }}</th><th style="width:16%">{{ L.org }}</th>
+  </tr>
+  {% for s in p.steps %}
+  <tr>
+    <th>{{ L.step }} {{ loop.index }}:<br/>{{ L.steps[loop.index0] }}<br/><span class="muted">({{ s.min or "…" }} {{ L.minutes }})</span></th>
+    <td>{{ s.teacher | nl2br }}</td><td>{{ s.pupil | nl2br }}</td><td>{{ s.mat | nl2br }}</td><td>{{ s.org | nl2br }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<table>
+  <tr><th colspan="2">{{ L.journal }}</th></tr>
+  <tr><th class="k">{{ L.obs }}</th><td>{{ p.journal.obs | nl2br }}</td></tr>
+  <tr><th class="k">{{ L.eval }}</th><td>{{ p.journal.eval | nl2br }}</td></tr>
+  <tr><th class="k">{{ L.short }}</th><td>{{ p.journal.short | nl2br }}</td></tr>
+  <tr><th class="k">{{ L.long }}</th><td>{{ p.journal.long | nl2br }}</td></tr>
+</table>
+
+<table class="sign">
+  <tr>
+    <td><div class="line">{{ L.preparedBy }}: {{ school.teacher }}</div></td>
+    <td></td>
+    <td><div class="line">{{ L.verified }}: {{ school.admin }}{% if school.adminPos %} ({{ school.adminPos }}){% endif %}</div></td>
+  </tr>
+</table>
+{% endblock %}

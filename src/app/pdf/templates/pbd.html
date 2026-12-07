@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block pagesize %}{% if r.comps|length > 5 %}a4 landscape{% else %}a4 portrait{% endif %}{% endblock %}
+{% block body %}
+<h1>{{ L.pbdDoc }}</h1>
+<p class="sub">{{ school.name }}{% if school.address %}, {{ school.address }}{% endif %}</p>
+
+<table>
+  <tr><th class="k">{{ L.subject }}</th><td>{{ r.subject }}</td><th class="k">{{ L.class }}</th><td>{{ c.name }}</td></tr>
+  <tr><th class="k">{{ L.teacher }}</th><td>{{ school.teacher }}</td><th class="k">{{ L.reportDate }}</th><td>{{ today }}</td></tr>
+</table>
+
+<table repeat="1">
+  <tr>
+    <th class="c" style="width:6%">{{ L.no }}</th><th>{{ L.name }}</th><th style="width:16%">{{ L.mykid }}</th><th class="c" style="width:8%">{{ L.gender }}</th>
+    {% for cp in r.comps %}<th class="c">{{ cp.name }}</th>{% endfor %}
+    <th class="c">{{ L.overall }}</th>
+  </tr>
+  {% for st in c.students %}
+  {% set m = r.marks.get(st.id, {}) %}
+  <tr>
+    <td class="c">{{ loop.index }}</td><td>{{ st.name }}</td><td>{{ st.mykid }}</td>
+    <td class="c">{% if st.gender == "F" %}{{ L.female }}{% else %}{{ L.male }}{% endif %}</td>
+    {% for cp in r.comps %}<td class="c">{{ m.get(cp.id, "") }}</td>{% endfor %}
+    <td class="c"><b>{{ r.overall.get(st.id, "") }}</b></td>
+  </tr>
+  {% endfor %}
+</table>
+
+<p><b>{{ L.tpCount }}</b></p>
+<table>
+  <tr><th>{{ L.components }}</th>{% for v in range(1, 7) %}<th class="c">TP{{ v }}</th>{% endfor %}</tr>
+  {% for cp in r.comps %}
+  <tr><td>{{ cp.name }}</td>{% for n in counts[cp.id] %}<td class="c">{{ n }}</td>{% endfor %}</tr>
+  {% endfor %}
+</table>
+
+<table class="sign">
+  <tr>
+    <td><div class="line">{{ L.preparedBy }}: {{ school.teacher }}</div></td>
+    <td></td>
+    <td><div class="line">{{ L.verified }}: {{ school.admin }}{% if school.adminPos %} ({{ school.adminPos }}){% endif %}</div></td>
+  </tr>
+</table>
+{% endblock %}

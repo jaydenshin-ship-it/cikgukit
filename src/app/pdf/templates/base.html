@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: {% block pagesize %}a4 portrait{% endblock %}; margin: 1.6cm 1.5cm 1.6cm 1.5cm;
+    @frame footer { -pdf-frame-content: footer; bottom: 0.6cm; height: 0.6cm; left: 1.5cm; right: 1.5cm; } }
+  body { font-family: Helvetica; font-size: 10pt; color: #111; }
+  h1 { text-align: center; font-size: 13pt; margin: 0 0 2pt 0; letter-spacing: 0.5pt; }
+  .sub { text-align: center; font-size: 10pt; color: #444; margin: 0 0 10pt 0; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 9pt; }
+  th, td { border: 0.6pt solid #333; padding: 3pt 4pt; vertical-align: top; text-align: left; }
+  th { background-color: #eef1f7; font-weight: bold; }
+  .c { text-align: center; }
+  .k { width: 22%; }
+  .muted { color: #555; font-size: 8.5pt; }
+  .sign td { border: none; padding-top: 26pt; }
+  .line { border-top: 0.6pt solid #333; padding-top: 2pt; }
+  #footer { font-size: 8pt; color: #777; text-align: right; }
+  {% block style %}{% endblock %}
+</style>
+</head>
+<body>
+<div id="footer">CikguKit · <pdf:pagenumber/></div>
+{% block body %}{% endblock %}
+</body>
+</html>

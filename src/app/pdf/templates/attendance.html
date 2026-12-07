@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block pagesize %}a4 landscape{% endblock %}
+{% block style %}
+  .grid th, .grid td { padding: 2pt 1pt; font-size: 8pt; text-align: center; }
+  .grid .nm { text-align: left; padding-left: 3pt; width: 24%; }
+{% endblock %}
+{% block body %}
+<h1>{{ L.attDoc }}</h1>
+<p class="sub">{{ school.name }}{% if school.address %}, {{ school.address }}{% endif %}</p>
+
+<table>
+  <tr><th class="k">{{ L.class }}</th><td>{{ c.name }}</td><th class="k">{{ L.month }}</th><td>{{ month }}</td></tr>
+  <tr><th class="k">{{ L.teacher }}</th><td>{{ school.teacher }}</td><th class="k">{{ L.reportDate }}</th><td>{{ today }}</td></tr>
+  <tr><th class="k">{{ L.schoolDays }}</th><td colspan="3">{{ stats.dates|length }}</td></tr>
+</table>
+
+<table repeat="1">
+  <tr>
+    <th class="c" style="width:6%">{{ L.no }}</th><th>{{ L.name }}</th>
+    <th class="c" style="width:12%">{{ L.present }}</th><th class="c" style="width:12%">{{ L.absent }}</th><th class="c" style="width:12%">{{ L.pct }}</th>
+  </tr>
+  {% for row in stats.rows %}
+  <tr><td class="c">{{ loop.index }}</td><td>{{ row.st.name }}</td><td class="c">{{ row.p }}</td><td class="c">{{ row.a }}</td><td class="c">{{ row.pct }}</td></tr>
+  {% endfor %}
+</table>
+
+{% if stats.dates %}
+<p><b>{{ L.dayGrid }}</b> <span class="muted">({{ L.key }})</span></p>
+<table class="grid" repeat="1">
+  <tr><th class="nm">{{ L.name }}</th>{% for d in stats.dates %}<th>{{ d[8:]|int }}</th>{% endfor %}</tr>
+  {% for st in c.students %}
+  <tr>
+    <td class="nm">{{ st.name }}</td>
+    {% for d in stats.dates %}{% set v = stats.register[d].get(st.id) %}<td>{% if v == "P" %}/{% elif v == "A" %}O{% endif %}</td>{% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<table class="sign">
+  <tr>
+    <td><div class="line">{{ L.preparedBy }}: {{ school.teacher }}</div></td>
+    <td></td>
+    <td><div class="line">{{ L.verified }}: {{ school.admin }}{% if school.adminPos %} ({{ school.adminPos }}){% endif %}</div></td>
+  </tr>
+</table>
+{% endblock %}
